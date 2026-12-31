@@ -3361,33 +3361,6 @@ function heroAct(b, n) {
       heavy: 1
     });
   };
-  const throwing = dx => {
-    f.buf.thr = 0;
-    if (dx) f.face = dx;
-    const near = o => Math.abs(o.x - f.x), v = alive.filter(o => throwable(f, o, 88)).sort((p, q) => ((p.x - f.x) * f.face < 0) - ((q.x - f.x) * f.face < 0) || near(p) - near(q))[0];
-    f.vx = f.vz = 0;
-    if (v) {
-      if (f.arm) dropArm(b, f);
-      if (!dx) f.face = Math.sign(v.x - f.x) || f.face;
-      f.press = f.knees = f.knee = 0;
-      f.buf = {};
-      set(f, "hold");
-      f.held = v;
-      f.chuck = 9;
-      set(v, "held");
-      v.turn = 0;
-      b.ev.push({
-        k: "grab",
-        x: f.x,
-        z: f.z
-      });
-    } else if (alive.some(o => !lying(o) && near(o) < 110 && (o.x - f.x) * f.face > 0 && Math.abs(o.z - f.z) < 24)) kick(); else {
-      set(f, "toss");
-      b.ev.push({
-        k: "swing"
-      });
-    }
-  };
   if (f.st === "hold") {
     const v = f.held;
     f.vx = f.vz = 0;
@@ -3400,7 +3373,7 @@ function heroAct(b, n) {
     v.face = -f.face;
     v.vx = v.vz = 0;
     if (f.knee > 0) f.knee--;
-    if (f.buf.kick > 0 || f.buf.jump > 0 || f.buf.thr > 0 || f.chuck && ! --f.chuck || dx === -f.face && f.buf.jab > 0) {
+    if (f.buf.kick > 0 || f.buf.jump > 0 || dx === -f.face && f.buf.jab > 0) {
       const d = dx || f.face;
       f.buf = {};
       f.face = d;
@@ -3473,7 +3446,6 @@ function heroAct(b, n) {
         f.knees = f.knee = 0;
         f.buf = {};
         set(f, "hold");
-        f.chuck = 0;
         f.held = grip;
         set(grip, "held");
         grip.turn = 0;
@@ -3483,7 +3455,7 @@ function heroAct(b, n) {
           x: f.x,
           z: f.z
         });
-      } else if (f.buf.thr > 0) throwing(dx); else if (f.buf.jab > 0) punch(); else if (f.buf.kick > 0) kick(); else if (f.buf.jump > 0) {
+      } else if (f.buf.jab > 0) punch(); else if (f.buf.kick > 0) kick(); else if (f.buf.jump > 0) {
         f.buf.jump = 0;
         f.vy = -14.6;
         f.y = -1;
@@ -3726,7 +3698,7 @@ function drag(b, f, h) {
   h.z = Math.min(DEPTH, f.z + 1);
   h.face = s;
   h.vx = h.vz = 0;
-  for (const k of [ "jab", "kick", "thr", "sp", "jump", "ck" ]) if (h.buf[k] > 0) {
+  for (const k of [ "jab", "kick", "sp", "jump", "ck" ]) if (h.buf[k] > 0) {
     h.buf[k] = 0;
     h.tug = (h.tug || 0) + 1;
     b.ev.push({
