@@ -26,7 +26,7 @@ const ROSTER = [ {
     kit: [ "#1f9a50", "#f4f4ee", "#d9322c" ],
     trainers: "#d9322c",
     tattoo: 0,
-    sherpa: [ "#6d92b6", "#ffe4bc" ],
+    sherpa: [ "#6d92b6", "#fff6e0" ],
     fisher: "#2c7a52"
   },
   s1: {
@@ -59,24 +59,28 @@ const ROSTER = [ {
     pose: "strum",
     dmg: 7
   },
-  taunts: [ "Lad.", "Not ideal this.", "I only want chips.", "Can we not?", "They shut at eleven.", "Every single time.", "Is this necessary, lad?", "I am starving here.", "Long way round, this.", "Just let us past.", "You enjoying this?" ],
+  taunts: [ "Lad.", "Not ideal this.", "I only want chips.", "Can we not?", "I have not had me dinner yet.", "Every single time.", "Is this necessary, lad?", "I am starving here.", "Long way round, this.", "Just let us past.", "You enjoying this?" ],
   win: "Can I get my chips now?",
   order: "Finally. Chips.",
   chat: {
-    start: [ "Three pubs, one chippy. Wish me luck.", "Your thumbs, lad. This is on you.", "Chips. In and out. Watch." ],
-    wave: [ "Oh good. More of yous.", "Did yous all get the same trackie?", "Is there a sign-up sheet?", "Can we do this after me tea?", "I was nearly there and all.", "Go on then. Form a queue." ],
-    mainey: [ "Friday night. Lovely.", "Happy birthday. Let us past." ],
+    start: [ "Three pubs, one chippy. Wish me luck.", "Dinnertime. Chippy. Simple.", "Lovely day for it. Not this. Chips.", "Your thumbs, lad. This is on you.", "Chips. In and out. Watch." ],
+    wave: [ "Oh good. More of yous.", "Did yous all get the same trackie?", "Is there a sign-up sheet?", "Can we do this after me dinner?", "I was nearly there and all.", "Go on then. Form a queue.", "Puffer jackets. In July." ],
+    wezzy: [ "Ah back to Wezzy, here we go again." ],
+    mainey: [ "Liquid dinner, is it?", "Happy birthday. Let us past." ],
     fantail: [ "Not in here. Please not in here." ],
-    boss: [ "There's always a big one.", "Is he the queue?" ],
+    boss: [ "I only want chips, H.", "A chippy that shuts for dinner. Genius, H." ],
+    haggle: [ "Is there a deal on?", "Just the chips, H.", "I've got the right money and all." ],
+    pies: [ "Not the good fucking pies.", "I'd have paid for that." ],
+    lady: [ "Sorry, love.", "She started it.", "Sorry. Sorry. Ow." ],
     hit: [ "That looked sore.", "Soz, la.", "Have a lie down, lad.", "That was the buttons, not me.", "Next." ],
     pizza: [ "That was me good slice.", "I'd have eaten that." ],
-    hurt: [ "Mind the coat.", "Who's on the controls here?", "You did see him, yeah?", "Ow. Rude." ],
+    hurt: [ "Mind the coat.", "Who's on the controls here?", "You did see him, yeah?", "Ow. For fuck's sake." ],
     low: [ "Bit peckish, bit dying.", "Find us some food, will you?" ],
     food: [ "Bin chips. Class.", "Don't tell me mum.", "I've had worse." ],
     back: [ "You had one job, lad.", "We'll say that never happened." ],
     go: [ "Can I go now?", "Right. Where was I?" ],
-    idle: [ "Take your time. Chippy shuts at eleven.", "You gone the toilet?", "I'll just stand here then.", "Still raining, lad." ],
-    win: [ "Finally. Chips.", "All that for chips." ]
+    idle: [ "Take your time. It's only me dinner going cold.", "You gone for a shite?", "I'll just stand here then.", "Boiling in this coat." ],
+    win: [ "Finally. Chips.", "Chips for dinner. Sorted." ]
   }
 }, {
   id: "dunk",
