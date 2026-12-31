@@ -163,13 +163,13 @@
     document.activeElement?.blur();
   }
   const caps = (keys, what) => `<span>${keys.split(" ").map(k => `<kbd>${k}</kbd>`).join("")}${what}</span>`;
-  const keyGuide = () => S.two ? caps("W A S D", "Move") + caps("F", "Punch") + caps("G", "Kick") + caps("H", "Special") + caps("T", "Cheek") + "<i></i>" + caps("← ↑ ↓ →", "Move") + caps("J", "Punch") + caps("K", "Kick") + caps("L", "Special") + caps("I", "Cheek") : caps("W A S D", "Move") + caps("J", "Punch") + caps("K", "Kick") + (S.mode === "street" ? caps("L", "Throw") : "") + caps("U", "Special") + caps("I", "Cheek") + caps("Space", "Jump") + caps("Enter", "Pause");
+  const keyGuide = () => S.two ? caps("W A S D", "Move") + caps("F", "Punch") + caps("G", "Kick") + caps("H", "Special") + caps("T", "Cheek") + "<i></i>" + caps("← ↑ ↓ →", "Move") + caps("J", "Punch") + caps("K", "Kick") + caps("L", "Special") + caps("I", "Cheek") : caps("W A S D", "Move") + caps("J", "Punch") + caps("K", "Kick") + caps("L", S.mode === "street" ? "Pizza" : "Special") + caps("U", "Cheek") + caps("Space", "Jump") + caps("Enter", "Pause");
   function help(title) {
     const d = demo ? null : ROSTER[S.a];
     $("helpT").textContent = title;
     $("ok").textContent = demo ? "Got it" : "Back to the fight";
     $("quit").hidden = demo;
-    const rows = S.mode === "street" ? [ [ "Move", touch ? "Put your left thumb down anywhere on the left. Up and down walk you across the pavement." : "W A S D, or the arrow keys. W and S walk you across the pavement." ], [ "Punch", `${touch ? "Tap or hold" : "J, tap or hold"}. Quick and short. Four in a row ends in a big kick. Also picks up anything worth swinging.` ], [ "Kick", `${touch ? "" : "K. "}Slower but longer, and shoves them back. Kick after a punch lands to floor them.` ], [ "Jump", `${touch ? "Flick the stick up, or tap it. " : "Space. "}Then kick for a flying kick, or punch on the way down.` ], [ "Special", `${touch ? "" : "U. "}Throws a slice of pizza. If you are crowded, it swings the mic stand instead.` ], [ "Cheek", `${touch ? "" : "I. "}Wind them up to fill the bar. Full bar: press again for a power chord.` ], ...touch ? [] : [ [ "Throw", "L. Grabs whoever is next to you and launches them. Hold A or D to pick which way they go. Bosses, big lads and old ladies only get a shove." ] ], [ "Grab", `Walk into someone to hold on to them. Punch to knee them, ${touch ? "kick" : "L or kick"} to throw them at their mates.` ], [ "Food", "Smash bins and crates, or kick a wheelie bin to send it into them. Every level has its own food: a snack helps a bit, something hot helps a lot, and a proper meal fixes everything." ], [ "Socks", "You have three, and they are your lives. Get knocked out and somebody robs one. Lose the lot and the level starts again. There is a spare hidden on every level, so smash everything." ], [ "Paper bag", "There is one somewhere on every level, never in the same place twice. Walk over it. Stand well back." ], [ "Honest", "Everyone in this is made up. Except Theo. Sadly." ] ] : [ ...touch && !S.two ? [ [ "Move", "Slide your thumb on the left pad. Up jumps, down crouches." ] ] : S.two && !demo ? [ [ "Player 1", "WASD, with F punch, G kick, H special, T cheek" ], [ "Player 2", "Arrows, with J punch, K kick, L special, I cheek" ] ] : [ [ "Move", "A and D, or the arrow keys. Space or W jumps, S crouches." ], [ "Attack", "J punch, K kick, U special, I cheek" ] ], [ "Block", "Hold away from your rival. Crouch to stop low kicks, stand to stop jump attacks." ], [ "Special", d ? `${d.s1.name}. Hold towards your rival for ${d.s2.name}.` : "Each fighter has two. Press it alone for one, or hold towards your rival for the other." ], [ "Cheek", `Taunt to fill your Cheek bar. You are wide open while you do it. When the bar is full, press it again for ${d ? d.finale.name : "your big finish"}.` ], [ "Combo", "Punch, then kick, then special. Press the next as each one lands." ] ];
+    const rows = S.mode === "street" ? [ [ "Move", touch ? "Put your left thumb down anywhere on the left. Up and down walk you across the pavement." : "W A S D, or the arrow keys. W and S walk you across the pavement." ], [ "Punch", `${touch ? "Tap or hold" : "J, tap or hold"}. Quick and short. Four in a row ends in a big kick. Also picks up anything worth swinging.` ], [ "Kick", `${touch ? "" : "K. "}Slower but longer, and shoves them back. Kick after a punch lands to floor them.` ], [ "Jump", `${touch ? "Flick the stick up, or tap it. " : "Space. "}Then kick for a flying kick, or punch on the way down.` ], [ touch ? "Special" : "Pizza", `${touch ? "" : "L. "}Throws a slice of pizza. If you are crowded, it swings the mic stand instead.` ], [ "Cheek", `${touch ? "" : "U. "}Wind them up to fill the bar. Full bar: press again for a power chord.` ], [ "Grab", `Walk into someone to hold on to them. Punch to knee them, kick to throw them at their mates.` ], [ "Food", "Smash bins and crates, or kick a wheelie bin to send it into them. Every level has its own food: a snack helps a bit, something hot helps a lot, and a proper meal fixes everything." ], [ "Socks", "You have three, and they are your lives. Get knocked out and somebody robs one. Lose the lot and the level starts again. There is a spare hidden on every level, so smash everything." ], [ "Paper bag", "There is one somewhere on every level, never in the same place twice. Walk over it. Stand well back." ], [ "Honest", "Everyone in this is made up. Except Theo. Sadly." ] ] : [ ...touch && !S.two ? [ [ "Move", "Slide your thumb on the left pad. Up jumps, down crouches." ] ] : S.two && !demo ? [ [ "Player 1", "WASD, with F punch, G kick, H special, T cheek" ], [ "Player 2", "Arrows, with J punch, K kick, L special, I cheek" ] ] : [ [ "Move", "A and D, or the arrow keys. Space or W jumps, S crouches." ], [ "Attack", "J punch, K kick, L special, U cheek" ] ], [ "Block", "Hold away from your rival. Crouch to stop low kicks, stand to stop jump attacks." ], [ "Special", d ? `${d.s1.name}. Hold towards your rival for ${d.s2.name}.` : "Each fighter has two. Press it alone for one, or hold towards your rival for the other." ], [ "Cheek", `Taunt to fill your Cheek bar. You are wide open while you do it. When the bar is full, press it again for ${d ? d.finale.name : "your big finish"}.` ], [ "Combo", "Punch, then kick, then special. Press the next as each one lands." ] ];
     $("moves").innerHTML = rows.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
     show("help");
   }
@@ -329,15 +329,13 @@
     KeyD: "r",
     KeyJ: "jab",
     KeyK: "kick",
-    KeyL: "thr",
-    KeyU: "sp",
-    KeyI: "ck",
+    KeyL: "sp",
+    KeyU: "ck",
     Space: "jump",
     KeyZ: "jab",
     KeyX: "kick",
-    KeyC: "thr",
-    KeyV: "sp",
-    KeyB: "ck"
+    KeyC: "sp",
+    KeyV: "ck"
   };
   const MENU = {
     KeyW: "ArrowUp",
@@ -395,7 +393,7 @@
     if (e.repeat) return;
     held[e.code] = 1;
     const act = a || b;
-    if ((act === "jump" || act === "thr") && S.mode === "versus") return;
+    if (act === "jump" && S.mode === "versus") return;
     if (act.length > 1) press(S.mode === "street" ? street.hero : world.f[b ? 1 : 0], act);
   });
   addEventListener("keyup", e => {

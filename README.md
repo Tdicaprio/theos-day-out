@@ -12,8 +12,8 @@ There is some swearing. Switch it off in the menu, or use [the clean link](https
 |---|---|---|
 | Move | W A S D | Left thumb |
 | Jump | Space | Flick or tap the stick |
-| Punch, kick, special, cheek | J, K, U, I | Buttons on the right |
-| Throw | L | Walk into someone, then kick |
+| Punch, kick, pizza, cheek | J, K, L, U | Buttons on the right |
+| Grab and throw | Walk into someone, then K | Walk into someone, then kick |
 | Pause | Enter | Button at the top |
 
 The art and code are original. This is a fan-made bit of fun and is not connected to any business or place shown in it.

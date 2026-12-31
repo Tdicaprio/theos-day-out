@@ -1896,7 +1896,7 @@ function reel(b, f, h) {
     k: "reel"
   });
   if (f.t === 70 && (h.tug || 0) < 3) quip(b, "hooked", .8, 1);
-  for (const k of [ "jab", "kick", "thr", "sp", "jump", "ck" ]) if (h.buf[k] > 0) {
+  for (const k of [ "jab", "kick", "sp", "jump", "ck" ]) if (h.buf[k] > 0) {
     h.buf[k] = 0;
     h.tug = (h.tug || 0) + 1;
     b.ev.push({
