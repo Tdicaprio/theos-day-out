@@ -6,6 +6,8 @@ A ten-level side-scrolling beat 'em up set in Kirkby. All Theo wants is chips an
 
 Works in a phone or computer browser, with nothing to install. On a phone, turn it sideways.
 
+To keep it like an app on an iPhone, open the share menu and pick Add to Home Screen.
+
 There is some swearing. Switch it off in the menu, or use [the clean link](https://tdicaprio.github.io/theos-day-out/?clean).
 
 | | Keyboard | Phone |
