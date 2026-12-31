@@ -1,15 +1,19 @@
 # Theo's Day Out
 
-A side-scrolling beat 'em up set on a rainy night in Kirkby. All Theo wants is chips.
+A ten-level side-scrolling beat 'em up set in Kirkby. All Theo wants is chips and a train home.
 
 **Play it: https://tdicaprio.github.io/theos-day-out/**
 
 Works in a phone or computer browser, with nothing to install. On a phone, turn it sideways.
 
+There is some swearing. Switch it off in the menu, or use [the clean link](https://tdicaprio.github.io/theos-day-out/?clean).
+
 | | Keyboard | Phone |
 |---|---|---|
-| Move | Arrow keys | Left thumb |
+| Move | W A S D | Left thumb |
 | Jump | Space | Flick or tap the stick |
-| Punch, kick, special, cheek | A, S, D, F | Buttons on the right |
+| Punch, kick, special, cheek | J, K, U, I | Buttons on the right |
+| Throw | L | Walk into someone, then kick |
+| Pause | Enter | Button at the top |
 
 The art and code are original. This is a fan-made bit of fun and is not connected to any business or place shown in it.

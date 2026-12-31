@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Theo's Day Out</title>
-<meta name="description" content="A side-scrolling beat 'em up set on a rainy night in Kirkby. All Theo wants is chips.">
+<meta name="description" content="A ten-level side-scrolling beat 'em up set in Kirkby. All Theo wants is chips and a train home.">
 <meta property="og:title" content="Theo's Day Out">
-<meta property="og:description" content="A side-scrolling beat 'em up set on a rainy night in Kirkby. All Theo wants is chips.">
+<meta property="og:description" content="A ten-level side-scrolling beat 'em up set in Kirkby. All Theo wants is chips and a train home.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tdicaprio.github.io/theos-day-out/">
 <meta name="theme-color" content="#000024">
+<script>try { if (/[?&]clean\b/.test(location.search) && !localStorage.getItem('cheeky-swear')) localStorage.setItem('cheeky-swear', 'off'); } catch {}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23000024' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ff9200' d='M2 2h12v3H2z'/%3E%3Cpath fill='%23ffdb00' d='M3 5h10v3H3zM5 8h6v3H5zM7 11h2v3H7z'/%3E%3Cpath fill='%23db2400' d='M5 5h2v2H5zM9 6h2v2H9zM7 9h2v2H7z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Press+Start+2P&family=Shrikhand&display=swap" rel="stylesheet">
@@ -53,7 +54,7 @@ h2{font:400 36px/1 "Jersey 15",system-ui,sans-serif}
 .fc .slab,.fc .night{position:absolute;inset:16% 0 0;clip-path:polygon(16% 0,100% 0,84% 100%,0 100%)}
 .fc .night{background:repeating-linear-gradient(100deg,#24246d 0 8px,#242449 8px 16px)}
 .fc .slab{inset:16% 0 0;clip-path:polygon(8% 52%,92.4% 44%,84% 100%,0 100%);background:linear-gradient(180deg,var(--c) 0 92%,rgba(0,0,0,.35) 92%),var(--c)}
-.fc .art{position:absolute;left:0;right:0;top:0;height:57%}.fc .art canvas{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;image-rendering:pixelated}
+.fc .art{position:absolute;left:0;right:0;top:0;height:57%}.fc .art canvas{position:absolute;top:0;image-rendering:pixelated}
 .fc .txt{position:absolute;left:4%;right:17%;bottom:3%;display:grid;justify-items:center;gap:0;font-size:clamp(17px,2.9vh,28px);line-height:1.02}
 .fc .txt{text-shadow:2px 0 #000024,-2px 0 #000024,0 2px #000024,0 -2px #000024,2px 2px #000024,-2px 2px #000024,2px -2px #000024,-2px -2px #000024,0 4px #000024,2px 4px #000024,-2px 4px #000024}.fc .txt b{font-size:1.2em;margin-bottom:.12em;white-space:nowrap}.fc .txt i{display:block;height:.62em;width:2.3em;margin:.08em 0 .16em;background:var(--star) 0 0/.76em .62em repeat-x;image-rendering:pixelated}
 .fc .txt i[data-n="1"]{width:.76em}.fc .txt i[data-n="2"]{width:1.52em}
@@ -65,7 +66,7 @@ h2{font:400 36px/1 "Jersey 15",system-ui,sans-serif}
 .wide #pick .list{align-self:flex-end;width:min(60%,620px)}.wide #pick .list.duo{display:grid;grid-template-columns:1fr 1fr;width:100%}.wide #fight,.wide #back{grid-column:1}.wide #fight,.wide #place{grid-row:1}.wide #level,.wide #back{grid-row:2}
 #tour .side{display:flex;flex-direction:column;gap:12px}#tour p{padding:0 22px 0 26px;font-size:24px;text-shadow:2px 2px #000024,0 2px #000024,2px 0 #000024,-2px 0 #000024,0 -2px #000024}#tour h2{padding:0 22px 0 26px;font-size:42px}
 .wide #tour{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center;gap:10px}.wide #tour .fc{--h:min(88vh,620px);width:min(100%,calc(var(--h)*.68));justify-self:center}
-.tall #tour .fc .txt{font-size:min(2.45vh,22px)}.tall #tour .fc{--h:min(46vh,430px,calc(100vh - 376px));width:min(74vw,calc(var(--h)*.72));align-self:center;flex:none}.wide #tour .fc .txt{font-size:clamp(16px,4vh,30px)}#tour .fc .art{height:64%}#tour .fc .slab{clip-path:polygon(6.4% 60%,93.6% 52%,84% 100%,0 100%)}
+.tall #tour .fc .txt{font-size:min(2.45vh,22px)}.tall #tour .fc{--h:min(46vh,430px,calc(100vh - 474px));width:min(74vw,calc(var(--h)*.72));align-self:center;flex:none}.wide #tour .fc .txt{font-size:clamp(16px,4vh,30px)}#tour .fc .art{height:64%}#tour .fc .slab{clip-path:polygon(6.4% 60%,93.6% 52%,84% 100%,0 100%)}
 .lab{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.lab span{font-size:22px;color:#fff;text-align:right;text-shadow:2px 2px #000024,0 2px #000024,2px 0 #000024,-2px 0 #000024}b{font-weight:400}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;font-size:20px}dt{font-weight:400;color:#ffdb00}dd{margin:0}
 .pad{position:absolute;pointer-events:none;inset:0}
@@ -88,6 +89,7 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:0;f
 kbd{display:inline-block;font:inherit;min-width:22px;text-align:center;padding:0 5px;margin-right:4px;background:var(--cream);color:var(--ink);box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}.tall #keys{inset:0;align-content:center;background:none;font-size:22px;gap:14px 22px}.wide.keyed #arena{margin-bottom:34px}.wide.keyed.two #arena{margin-bottom:62px}
 .unseen,#say{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:460px){.wide #menu{bottom:3%}.wide .list button{min-height:44px;font-size:29px}.wide .box .list{display:flex;flex-direction:row-reverse}.wide .box .list button{flex:1}.box h2{font-size:28px;padding:5px 22px 9px}.wide #pick{gap:4px;padding:6px 0}.wide .fc{--h:58vh}.wide .fc .txt{font-size:15px}.wide #pick .lab h2{font-size:26px}#tour .side{gap:6px}#tour h2{font-size:32px}#tour p{font-size:20px;line-height:1.1}}
+@media(max-height:620px){.tall #tour .fc{--h:max(84px,calc(100vh - 434px));width:calc(var(--h)*1.05)}.tall #tour .fc .txt{display:none}.tall #tour .fc .art{height:100%}.tall #tour .fc .slab{clip-path:polygon(3% 84%,97.4% 76%,84% 100%,0 100%)}}
 @media(max-width:380px){.list em{font-size:23px}.list button{padding-right:12px;gap:8px}.tall #tour p{font-size:21px;line-height:1.15}.tall #tour h2{font-size:34px}.tall #tour .fc .txt{font-size:min(2.1vh,20px)}}@media(max-width:350px){.tall #btns{scale:.88;transform-origin:100% 50%}}
 </style>
 </head>
@@ -99,29 +101,35 @@ kbd{display:inline-block;font:inherit;min-width:22px;text-align:center;padding:0
       <div id="btns"><b data-b="jab"><span>Punch</span></b><b data-b="kick"><span>Kick</span></b><b data-b="ck"><span>Cheek</span></b><b data-b="sp"><span>Special</span></b></div></div>
     <div id="keys"></div>
     <section class="panel list" id="menu">
-      <button class="go big" id="walk">Walk the street</button><button class="big" id="one">One on one</button><button class="big" id="two">Two players</button><button class="big" id="how">How to play</button><button class="big" id="sound">Sound<em>On</em></button>
+      <button class="go big" id="walk">Walk the street</button><button class="big" id="one">One on one</button><button class="big" id="two">Two players</button><button class="big" id="how">How to play</button><button class="big" id="sound">Sound<em>On</em></button><button class="big" id="swear">Swearing<em>On</em></button>
     </section>
     <section class="panel" id="pick" hidden>
       <div class="lab"><h2 id="pickT"></h2><span id="pickI"></span></div><div class="cards" id="cast"></div>
       <div class="list duo"><button class="go big" id="fight">Fight</button><button class="big" id="place">Place<em></em></button><button class="big" id="level">Difficulty<em></em></button><button class="big" id="back">Back</button></div>
     </section>
-    <section class="panel" id="tour" hidden><div id="card"></div><div class="side"><h2>Get to Woks Cooking</h2><p>Level 1: Westvale. You are off the train, starving, and it is raining. Three pubs and half of Kirkby stand between you and your tea.<span id="turn" hidden> Turn your phone sideways for the big picture.</span></p>
-      <div class="list"><button class="go big" id="tourGo">Start walking</button><button class="big" id="tourLv">Difficulty<em></em></button><button class="big" id="tourBack">Back</button></div></div></section>
+    <section class="panel" id="tour" hidden><div id="card"></div><div class="side"><h2 id="tourT"></h2><p><span id="tourP"></span><span id="turn" hidden> Turn your phone sideways for the big picture.</span></p>
+      <div class="list"><button class="go big" id="tourGo">Start walking</button><button class="big" id="tourLevel">Level<em></em></button><button class="big" id="tourLv">Difficulty<em></em></button><button class="big" id="tourBack">Back</button></div></div></section>
     <section class="panel box" id="help" hidden><h2 id="helpT">How to play</h2><dl id="moves"></dl><div class="list"><button class="go big" id="ok">Got it</button><button class="big" id="quit">Quit fight</button></div></section>
     <section class="panel box" id="done" hidden><h2 id="doneT"></h2><p id="doneP"></p><div class="list"><button class="go big" id="again">Rematch</button><button class="big" id="change">Change fighters</button></div></section>
   </div>
   <div id="say" aria-live="polite"></div>
 </div>
-<script src="roster.js?v=mya8pno5"></script>
-<script src="fight.js?v=mya8pno5"></script>
-<script src="art.js?v=mya8pno5"></script>
-<script src="fighter.js?v=mya8pno5"></script>
-<script src="portrait.js?v=mya8pno5"></script>
-<script src="brawl.js?v=mya8pno5"></script>
-<script src="kirkby.js?v=mya8pno5"></script>
-<script src="sprites.js?v=mya8pno5"></script>
-<script src="title.js?v=mya8pno5"></script>
-<script src="sound.js?v=mya8pno5"></script>
-<script src="main.js?v=mya8pno5"></script>
+<script src="roster.js?v=mybril37"></script>
+<script src="fight.js?v=mybril37"></script>
+<script src="art.js?v=mybril37"></script>
+<script src="fighter.js?v=mybril37"></script>
+<script src="brawl.js?v=mybril37"></script>
+<script src="kirkby.js?v=mybril37"></script>
+<script src="sprites.js?v=mybril37"></script>
+<script src="fields.js?v=mybril37"></script>
+<script src="northwood.js?v=mybril37"></script>
+<script src="train.js?v=mybril37"></script>
+<script src="tower.js?v=mybril37"></script>
+<script src="southdene.js?v=mybril37"></script>
+<script src="station.js?v=mybril37"></script>
+<script src="locals.js?v=mybril37"></script>
+<script src="title.js?v=mybril37"></script>
+<script src="sound.js?v=mybril37"></script>
+<script src="main.js?v=mybril37"></script>
 </body>
 </html>

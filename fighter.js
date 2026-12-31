@@ -321,8 +321,61 @@ function curls(c, r, list, sway) {
   }
 }
 
+const PAPER = [ "#6d4924", "#b6926d", "#dbb66d", "#ffdb92", "#924924" ];
+
+function paperBag(c, L, h, mood, time, sway) {
+  const I = "#1a1226", out = mood === "out" || mood === "hurt";
+  curls(c, h, [ [ -12.4, 12.4, 3.6 ], [ -7.6, 14.6, 3.6 ] ], sway);
+  const all = () => {
+    c.beginPath();
+    [ [ -12.6, -22 ], [ -11, -25 ], [ -4.6, -23.6 ], [ 9, -26 ], [ 12.8, -23 ], [ 13.4, -13 ], [ 12.6, -8 ], [ 14, 1 ], [ 14.6, 11 ], [ 11.6, 14.6 ], [ 9, 11.2 ], [ 6, 15.4 ], [ 3, 11.8 ], [ 0, 15.8 ], [ -3, 12 ], [ -6.2, 15.6 ], [ -9.2, 11.6 ], [ -12, 14.4 ], [ -15.2, 10 ], [ -14.4, 0 ], [ -13, -7 ], [ -13.6, -14 ] ].forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+    c.closePath();
+  };
+  all();
+  c.strokeStyle = I;
+  c.lineWidth = 2.6;
+  c.lineJoin = "round";
+  c.stroke();
+  c.fillStyle = PAPER[2];
+  c.fill();
+  c.save();
+  all();
+  c.clip();
+  poly(c, PAPER[1], -17, -28, -5, -28, -6.4, -8, -5, 18, -17, 18);
+  poly(c, PAPER[4], -17, 4, -10.4, -7, -12.6, 18, -17, 18);
+  poly(c, PAPER[3], -4.6, -28, 14, -28, 13.4, -20.6, -5, -19.4);
+  poly(c, PAPER[3], -5.4, -14, -3, -16, -3.6, 0, -2.6, 14, -5, 14);
+  poly(c, PAPER[1], 14.6, -4, 11, 4, 5.4, 7.4, 12.4, 7, 15, 9);
+  mark(c, PAPER[0], 1.1, -5, -19.2, 13.4, -20.4);
+  mark(c, PAPER[0], 1.2, -14, -14, -9, -10, -13.4, -5);
+  mark(c, PAPER[1], 1.4, 13, -15, 8, -13, 1, -14.4);
+  mark(c, PAPER[1], 1.3, 0, 13, 2, 9.4, 1, 6);
+  mark(c, PAPER[1], 1.3, 9, 13, 9.4, 10, 7.6, 8);
+  c.restore();
+  poly(c, I, -1.8, -10.4, 5.8, -6.2, 5.6, 1, -.6, .8);
+  poly(c, I, 13.2, -10.2, 7.6, -6.2, 7.6, 1, 12.8, .6);
+  if (out) {
+    mark(c, "#ffffff", 1.2, .8, -3, 4.6, -3);
+    mark(c, "#ffffff", 1.2, 8.6, -3, 11.6, -3);
+  } else {
+    poly(c, "#ffffff", .2, -7.2, 4.8, -4.6, 4.7, -.2, .6, -.4);
+    poly(c, "#ffffff", 12, -7, 8.6, -4.6, 8.6, -.2, 11.8, -.5);
+    c.fillStyle = L.eyes;
+    c.fillRect(2.8, -4.6, 2, 4);
+    c.fillRect(9.9, -4.6, 1.8, 4);
+    c.fillStyle = I;
+    c.fillRect(3.4, -3.8, 1.4, 2.4);
+    c.fillRect(10.3, -3.8, 1.3, 2.4);
+  }
+  if (mood === "fierce" || mood === "smug") {
+    poly(c, I, 2.6, 4, 12, 3.4, 10.8, 9, 4.6, 9.2);
+    poly(c, "#ffffff", 4, 5, 10.8, 4.6, 10.4, 6.6, 4.6, 6.8);
+  }
+}
+
 function face(c, L, mood, time, sway) {
   const s = ramp(L.skin), h = L.hairR || ramp(L.hairCol), I = "#1a1226";
+  if (L.bag) return paperBag(c, L, h, mood, time, sway);
   if (L.hair === "curls") curls(c, h, [ [ -8.2, -6.6, 3.6 ], [ -10.8, -2.6, 4.4 ], [ -13, 1.8, 5 ], [ -15.6, 6, 4.6 ], [ -13, 9.4, 5.2 ], [ -17, 10, 3.4 ], [ -8.4, 12, 4.8 ], [ -4.4, 12, 3.4 ], [ -12, 14.4, 3.2 ] ], sway);
   if (L.hair === "tail") {
     shape(c, h[2], h[0], -7, -7, -20, -12 + sway * .4, -22, 0 + sway, -23, 8 + sway, -19, 15 + sway * 1.4, -17, 5 + sway * .5, -7, -2);
@@ -341,6 +394,7 @@ function face(c, L, mood, time, sway) {
     mark(c, h[0], 1, -9, -11, -6, -10, -4, -13);
     mark(c, "#c9252b", 1.6, -14, -17, 0, -9);
   }
+  if (L.hair === "perm") curls(c, h, [ [ -9, -9, 5.6 ], [ -11.6, -3, 5.4 ], [ -10, 3.4, 4.8 ], [ -5.6, -13.4, 5.4 ], [ .4, -15, 5.2 ], [ 6, -13, 4.6 ] ], 0);
   const jaw = L.jaw || 0, neat = L.beard === "neat", skull = () => {
     if (neat) {
       c.beginPath();
@@ -582,13 +636,14 @@ function face(c, L, mood, time, sway) {
     mark(c, I, 1.4, 3, 5.4, 6, 7.4, 8.2, 4.8);
   } else if (L.beard !== "short" && !neat) mark(c, L.beard ? I : s[0], 1.3, 4, 6.2, 8, 6);
   if (L.glasses) {
-    c.strokeStyle = I;
-    c.lineWidth = 1.2;
-    c.strokeRect(.8, -3, 4.8, 3.8);
-    c.strokeRect(6.6, -3, 2.6, 3.8);
-    mark(c, I, 1.1, .6, -2, -4, -1.8);
     c.fillStyle = "#dff4ff";
-    c.fillRect(1.6, -2.2, 1.2, 1.2);
+    c.fillRect(.6, -2.6, 5, 4.2);
+    c.fillRect(6.8, -2.6, 2.4, 4.2);
+    c.fillStyle = I;
+    c.fillRect(-4, -3.4, 13.4, 1.3);
+    c.fillRect(5.5, -3, 1.3, 3);
+    c.fillRect(3, -1.8, 1.7, 2.6);
+    c.fillRect(7.6, -1.8, 1.2, 2.6);
   }
   if (L.hair === "curls") {
     curls(c, h, L.beard === "neat" ? [ [ -7.8, -2.6, 3 ], [ -9, 1.4, 3.4 ], [ -9.4, 5.6, 3.2 ] ] : [ [ -7.4, -2.6, 3 ], [ -7.8, 1.4, 3.4 ], [ -7, 5.6, 3.2 ] ], sway);
@@ -609,6 +664,23 @@ function face(c, L, mood, time, sway) {
     mark(c, h[4], 1.5, -6, -8, -1, -12.6, 4, -10.8);
     mark(c, h[1], 1.1, -7, -1, -6, -7, -2, -9);
   }
+  if (L.hair === "perm") curls(c, h, [ [ -8, -4.6, 3.8 ], [ -5.4, -9.4, 3.8 ], [ -.4, -11.4, 3.6 ], [ 4.4, -11.4, 3.4 ], [ 8.4, -9.4, 2.8 ] ], 0);
+  if (L.hat) {
+    c.beginPath();
+    c.ellipse(-1, -13.5, 15.5, 4.2, -.08, 0, TAU);
+    inked(c, L.hat, 2.4);
+    shape(c, L.hat, "#1a1226", -10.5, -14, -10, -25, -1, -25, 9, -25, 8.5, -14, -1, -12, -10.5, -14);
+    mark(c, "#db0000", 3.4, -9.5, -16, 8, -16.6);
+    dot(c, 6, -20, 4.6, "#1a1226");
+    dot(c, 6, -20, 3.2, "#ffffff");
+  }
+  if (L.hair === "thin") {
+    shape(c, h[2], h[0], -5, -1, -5.4, -6, -5.8, -8, -9.4, -8, -9.6, -2, -8.6, 3, -7, 5.6, -5.6, 3, -5, -1);
+    mark(c, h[3], 1.2, -8, -5, -8.2, 1);
+    for (const x of [ -4, -1, 2 ]) mark(c, h[1], .9, x - 1, -8.6, x, -10.4, x + 2.6, -10.8);
+    c.fillStyle = s[4];
+    c.fillRect(3, -10, 3.4, 1.6);
+  }
   if (L.hair === "crop") {
     shape(c, h[2], h[0], -8.4, 0, -12, -14, 1, -14.4, 10, -14, 8.6, -6, 4, -9.4, -1, -8, -4, -6, -4.6, 0);
     mark(c, h[4], 1.4, -4, -10, 1, -13, 5, -10.4);
@@ -628,6 +700,120 @@ function face(c, L, mood, time, sway) {
     shape(c, b[3], b[0], -8.6, -3, -12, -16, 0, -16.5, 11, -16, 9, -5, 1, -7.4, -8.6, -3);
     shape(c, b[2], b[0], -9.4, -2, -9.6, -6.6, 0, -8.8, 9.6, -8.6, 9.8, -4.6, 1, -5.6, -9.4, -2);
     mark(c, b[4], 1.6, 0, -14, 5, -12.4);
+    if (L.bobble) {
+      const q = ramp(L.bobble);
+      mark(c, q[2], 3.6, -8.6, -10.4, 0, -12, 9, -11);
+      dot(c, 0, -19.4, 5, b[0]);
+      dot(c, 0, -19.4, 3.8, q[3]);
+      dot(c, 1, -20.6, 1.6, "#ffffff");
+    }
+  }
+  if (L.lid) {
+    const b = ramp(L.lid), t = ramp(L.top);
+    shape(c, b[3], b[0], -10, 4, -14, -8, -9, -15, 0, -20, 9, -14, 11, -10, 10, -7, 0, -7, -1, -2, -1, 3, 7, 5, 13, 5, 13, 9, 11, 13, 4, 15, -6, 14, -10, 4);
+    shape(c, t[3], b[0], -2, -14, 8, -21, 19, -16, 12, -13, -2, -14);
+    shape(c, t[2], null, -11, -3, -12, -10, -8, -14, -6, -8, -7, 2, -10, 2, -11, -3);
+    rect(c, 0, -7.6, 11.4, 8.4, "#1a1226");
+    rect(c, 2, -6, 8.6, 5, "#ffb600");
+    rect(c, 3, -5.4, 3, 1.6, "#ffffb6");
+    mark(c, "#1a1226", 2.6, -10, -3.6, 0, -3.6);
+    for (const y of [ 8, 11 ]) mark(c, "#1a1226", 1.4, 7, y, 11, y);
+  }
+  if (L.cyc) {
+    const b = ramp(L.cyc);
+    shape(c, b[3], b[0], -11, -5, -17, -13, -6, -20, 6, -22, 14, -10, 6, -10, -2, -11, -11, -5);
+    for (const x of [ -7, -1, 5 ]) mark(c, "#1a1226", 2.4, x, -11.5, x - 1, -17);
+    mark(c, "#1a1226", 1.6, -5, -6, -3, 6, 2, 10);
+  }
+  if (L.ball) {
+    const b = ramp(L.ball);
+    shape(c, b[3], b[0], -9.4, -4.6, -10.6, -11, -6, -16.4, 2, -17.2, 8.6, -14, 9.6, -7.4, 0, -7.6, -9.4, -4.6);
+    shape(c, b[2], b[0], 4, -9.4, 12, -10, 19.6, -7, 19, -4.8, 11, -6.2, 4, -6.2, 4, -9.4);
+    mark(c, b[4], 1.8, -5, -14, 2, -15.4);
+    mark(c, b[1], 1.4, -8.6, -6.4, 0, -8.8, 8, -8.4);
+  }
+  if (L.helmet) {
+    shape(c, "#34345c", "#0a0a18", -9.8, -6, -10, -14, -6.6, -23, 0, -27, 6.4, -24, 9.6, -15, 9.8, -7.6, 0, -8.6, -9.8, -6);
+    shape(c, "#24243f", "#0a0a18", -11.6, -4.4, -11, -7.4, 0, -10, 10.4, -9.4, 16.4, -5.6, 10, -5.6, 0, -7, -11.6, -4.4);
+    mark(c, "#b6b6db", 2.2, -9.6, -10.6, 0, -12.8, 9.4, -11.6);
+    mark(c, "#6d6d9c", 2, -3, -22, 1, -24);
+    dot(c, 3.6, -17, 3.4, "#0a0a18");
+    dot(c, 3.6, -17, 2.4, "#dbdbf0");
+    dot(c, 0, -27.6, 2.2, "#dbdbf0");
+  }
+  if (L.hard) {
+    const b = ramp(L.hard);
+    shape(c, b[3], b[0], -10.6, -5, -10.4, -13, -4, -19, 5, -18.6, 10.4, -12, 10.4, -6.6, 0, -7.6, -10.6, -5);
+    shape(c, b[2], b[0], -11.6, -4.4, -11, -7, 0, -9.6, 11, -9, 17, -5.4, 10, -5.4, 0, -6.6, -11.6, -4.4);
+    mark(c, b[4], 2.4, -1, -18, 2, -11);
+    mark(c, b[1], 1.6, -7, -15, -6, -9);
+  }
+  if (L.hair === "rollers") {
+    shape(c, h[3], h[0], -10, 2, -11.6, -8, -5, -14.4, 4, -14.4, 9.6, -8, 4, -7.4, -3, -5, -5, 3, -10, 2);
+    for (const [x, y] of [ [ 8, -11 ], [ 1.6, -16 ], [ -6, -15.4 ], [ -12, -9.6 ], [ -13.4, -2 ], [ -10, 5 ] ]) {
+      dot(c, x, y, 5, "#1a1226");
+      dot(c, x, y, 3.7, "#ff6db6");
+      dot(c, x - .4, y - .6, 1.6, "#ffdbec");
+    }
+  }
+  if (L.cap) {
+    const b = ramp(L.cap);
+    shape(c, b[3], b[0], -10.5, -7, -14, -17, -2, -21, 11, -20, 12, -13, 10, -8.6, 0, -9.6, -10.5, -7);
+    shape(c, b[1], b[0], 3, -9.4, 13, -11, 18, -5.4, 11, -7, 3, -9.4);
+    mark(c, L.trim, 2, -9.6, -9.4, 0, -11.8, 9.6, -10.6);
+    dot(c, 5.4, -14.6, 2.5, "#1a1226");
+    dot(c, 5.4, -14.6, 1.6, L.trim);
+  }
+  if (L.mask) {
+    const b = ramp(L.mask);
+    shape(c, b[3], b[0], -10, -4, -12.6, -14, -3, -16, 6, -17, 10.4, -11, 10, -4.6, 5, -5.4, 0, -4.6, -10, -4);
+    shape(c, b[2], b[0], -10, -5, -4, -5, .4, -4.4, 0, 1.6, 5, 2.6, 10, 1.6, 11, 8, 7, 13, 2, 16, -6, 14, -12, 8, -10, -5);
+    mark(c, b[4], 1.6, -5, -13, 1, -15.4, 6, -12.6);
+    for (const x of [ -7, -3, 1, 5 ]) mark(c, b[1], 1, x, -14, x + .6, -6);
+    for (const y of [ 6, 9 ]) mark(c, b[1], 1, -7, y, -1, y + 1);
+    c.fillStyle = mood === "fierce" || mood === "hurt" ? "#fff" : L.skin;
+    c.fillRect(4.4, 5.6, 4.6, 2.2);
+  }
+  if (L.nightcap) {
+    const b = ramp(L.nightcap);
+    shape(c, b[3], b[0], -10, -6, -13, -16, -3, -19, 6, -20, 10.6, -14, 10, -7.4, 0, -8.6, -10, -6);
+    shape(c, b[2], b[0], -4, -18, -16, -22, -21, -8, -23, 0, -19, 3, -15, 1, -14, -8, -9, -10, -4, -18);
+    for (const x of [ -6, 0, 6 ]) mark(c, "#ffffff", 1.8, x, -17.6, x - .6, -9);
+    dot(c, -19.6, 5, 4.4, b[0]);
+    dot(c, -19.6, 5, 3.2, "#ffffff");
+    mark(c, b[0], 5, -10, -6.6, 0, -9, 10, -8);
+    mark(c, "#ffffff", 3, -9.6, -6.8, 0, -9, 9.6, -8.2);
+  }
+  if (L.bucket) {
+    const b = ramp(L.bucket);
+    shape(c, b[3], b[0], -9, -8, -10.4, -19, -1, -20, 8.6, -19, 8.4, -8, 0, -9, -9, -8);
+    shape(c, b[2], null, -8, -9, -9, -17, -5, -18, -4, -9, -6, -9, -8, -9);
+    shape(c, b[2], b[0], -15, -3, -12, -10, 0, -10.6, 11, -11, 16, -5, 8, -6.6, 0, -6.4, -8, -6, -15, -3);
+    mark(c, b[4], 1.4, -10, -8.6, 0, -9.4, 11, -8.8);
+    mark(c, "#ffb600", 2, -4, -13, 0, -15.4);
+    mark(c, "#db2424", 2, 2, -13, 5.4, -15);
+  }
+  if (L.crown) {
+    const b = ramp(L.crown);
+    if (L.crownSocks) for (const [x, k, z, t] of [ [ -10, "#db2449", "#ffffff", -.35 ], [ -4, "#ffffff", "#2449b6", -.12 ], [ 2.6, "#49b649", "#ffffff", .1 ], [ 8.6, "#ffffff", "#db2424", .34 ] ]) {
+      c.save();
+      c.translate(x, -10);
+      c.rotate(t);
+      shape(c, k, b[0], -2.6, 0, -2.8, -8, -2.6, -13, 0, -15.4, 6, -15, 7, -12, 4, -9.6, 2.6, -8, 2.6, 0, 0, 1, -2.6, 0);
+      c.fillStyle = z;
+      c.fillRect(-2.2, -6.4, 4.4, 2);
+      c.fillRect(3, -14, 2.6, 2.6);
+      c.restore();
+    }
+    poly(c, b[0], -11.4, -5, -12.6, -15.4, -7.6, -12, -4, -17.6, 0, -13, 4, -18, 7, -12.6, 11.8, -16, 11.4, -6.4, 0, -8);
+    poly(c, b[3], -10, -6.8, -10.8, -12.6, -7.2, -9.8, -3.8, -14.6, 0, -10.6, 3.8, -15, 6.8, -10.4, 10.4, -12.8, 10, -8, 0, -9.4);
+    mark(c, b[4], 1.5, -9.4, -8, 0, -10, 9.4, -9);
+  }
+  if (L.asleep && !shut) {
+    mark(c, s[2], 3.4, 1.2, -1.2, 5, -1.2);
+    mark(c, s[2], 3.4, 6.8, -1.2, 8.4, -1.2);
+    mark(c, I, 1.3, 1.2, .2, 3, 1, 5, .2);
+    mark(c, I, 1.3, 6.8, .2, 8.4, .4);
   }
   if (L.hood === "up") {
     const b = ramp(L.top);
@@ -646,7 +832,8 @@ function face(c, L, mood, time, sway) {
 }
 
 function torso(c, L, B, T, hip, lift) {
-  const r = ramp(L.top), t = ramp(L.trim), k = .74 + B * .3, S = 20 * k, W = Math.max(13.5 * k, hip * .88), belly = B > 1.2 ? 9 : 0, hem = L.coat ? L.coat === "long" ? 34 : 17 : L.kit ? 11 : 7;
+  const r = ramp(L.top), t = ramp(L.trim), k = .74 + B * .3, S = 20 * k, W = Math.max(13.5 * k, hip * .88), belly = L.grubby ? 15 : B > 1.2 ? 9 : 0, hem = L.bib ? 26 : L.toga ? 32 : L.coat ? L.coat === "long" ? 34 : 17 : L.kit ? 11 : 7;
+  if (L.duffle) return duffle9(c, L, T, S, 40, lift);
   const outline = () => {
     c.beginPath();
     c.moveTo(-4, -T - 11);
@@ -740,6 +927,101 @@ function torso(c, L, B, T, hip, lift) {
       mark(c, w[1], 8.4, -hip - 2, hem - 2, -2, hem + 1.4 - lift * .4, hip + 2, hem - 2 - lift);
       mark(c, w[3], 5.6, -hip - 2, hem - 2.6, -2, hem + .8 - lift * .4, hip + 2, hem - 2.6 - lift);
     }
+  } else if (L.bib) {
+    mark(c, r[1], 2.2, -S * .7, -T + 14, -S * .5, -T * .5, -S * .8, -26);
+    mark(c, r[1], 2, -W * 1.1, -20, -W * .5, -17);
+    mark(c, r[1], 2.4, -2, -T - 7, 5, -T - 1, 12, -T - 7);
+    if (L.grubby) for (const [x, y, w] of [ [ -S * .55, -T + 24, 3.4 ], [ -S * .8, -T + 36, 2.8 ] ]) {
+      c.fillStyle = "#924924";
+      c.beginPath();
+      c.ellipse(x, y, w, w * .7, .4, 0, TAU);
+      c.fill();
+    }
+    const R = ramp(L.bib), apron = () => {
+      c.beginPath();
+      c.moveTo(0, -T + 13);
+      c.lineTo(S * .98, -T + 12);
+      c.lineTo(W + belly + 12, -26);
+      c.lineTo(W + belly * 2 + 14, 40);
+      c.lineTo(-W * 1.6, 40);
+      c.lineTo(-W * 1.6, -13);
+      c.quadraticCurveTo(-4, -20, 0, -T + 13);
+      c.closePath();
+    };
+    mark(c, R[1], 3, 1, -T + 14, 0, -T - 10);
+    mark(c, R[1], 3, S * .9, -T + 13, S * .6, -T - 10);
+    c.save();
+    apron();
+    c.strokeStyle = r[0];
+    c.lineWidth = 3;
+    c.stroke();
+    c.fillStyle = "#ffffff";
+    c.fill();
+    c.clip();
+    const st = 7.4 * (.6 + B * .25);
+    for (let x = -W * 1.7, i = 0; x < W + belly * 2 + 16; x += st, i++) if (i % 2) mark(c, x < -W * .4 ? R[1] : x < W * .3 ? R[2] : R[3], st, x, -T, x + belly * .4, -26, x, 44);
+    c.fillStyle = "#b6b6db";
+    c.fillRect(-W * 1.7, hem - 3 - lift * .5, W * 5, 1.6);
+    mark(c, r[0], 2, -W * 1.3, -13, 2, -17, W + belly + 8, -15);
+    if (L.grubby) for (const [x, y, w] of [ [ W * .6, -T + 26, 3 ], [ W * .9, -4, 3.6 ], [ 2, 8, 2.8 ] ]) {
+      c.fillStyle = "#924924";
+      c.beginPath();
+      c.ellipse(x, y, w, w * .8, 0, 0, TAU);
+      c.fill();
+    }
+    c.restore();
+  } else if (L.toga) {
+    const q = ramp(L.toga);
+    c.fillStyle = r[3];
+    c.fillRect(-S * .45, -30, S * 3, 80);
+    c.fillStyle = r[2];
+    c.fillRect(-S * 2, -30, S * 1.55, 80);
+    for (const [a, b] of [ [ -S * .7, -W ], [ -S * .2, -W * .2 ], [ S * .3, W * .5 ] ]) {
+      mark(c, r[1], 2.2, S * .8, -T + 8, a, -T * .5, b, hem);
+      mark(c, r[2], 3.4, S * .8 + 4, -T + 8, a + 5, -T * .5, b + 6, hem);
+    }
+    poly(c, softRamp(ramp(L.skin))[3], -S * 1.4, -T - 14, S * .1, -T - 12, -S * .3, -T + 9, -S * 1.4, -T + 17);
+    mark(c, r[0], 2.2, S * .12, -T - 10, -S * .3, -T + 9, -S * 1.3, -T + 18);
+    mark(c, q[0], 10, S * .72, -T - 12, S * .1, -T * .52, -W * 1.2, -15);
+    mark(c, q[3], 6.6, S * .72, -T - 12, S * .1, -T * .52, -W * 1.2, -15);
+    mark(c, q[4], 1.8, S * .62, -T - 10, 0, -T * .54, -W * 1.2, -18);
+    mark(c, q[1], 5.4, -W * 1.5, hem - 3, 0, hem, W * 1.6, hem - 5 - lift);
+    mark(c, q[3], 3, -W * 1.5, hem - 3.6, 0, hem - .6, W * 1.6, hem - 5.6 - lift);
+    for (const [x, y, k, z] of [ [ 4, -20, "#ffb600", "#2449b6" ], [ W * .8, -14, "#49b649", "#ffffff" ], [ -W * .5, -8, "#db2449", "#ffffff" ] ]) {
+      shape(c, k, r[0], x - 3, y, x - 3, y + 8, x - 3, y + 13, x, y + 17, x + 8, y + 16, x + 9, y + 12, x + 4, y + 10, x + 3, y + 7, x + 3, y, x, y - 1, x - 3, y);
+      c.fillStyle = z;
+      c.fillRect(x - 2.4, y + 3, 5, 2.2);
+    }
+  } else if (L.waders) {
+    const q = ramp(L.waders);
+    mark(c, r[4], 2, S * .2, -T - 2, S * .9, -T + 4);
+    c.save();
+    c.beginPath();
+    c.moveTo(-S * .75, -T + 20);
+    c.quadraticCurveTo(S * .3, -T + 27, S * 1.12, -T + 17);
+    c.lineTo(W + belly + 6, -20);
+    c.lineTo(W + 9, hem + 4);
+    c.lineTo(-W * 1.5, hem + 4);
+    c.lineTo(-W * 1.25, -14);
+    c.closePath();
+    c.strokeStyle = q[0];
+    c.lineWidth = 3;
+    c.stroke();
+    c.fillStyle = q[2];
+    c.fill();
+    c.clip();
+    shape(c, q[3], null, 0, -T, S * 1.6, -T, W * 2, -20, W * 1.6, 30, 2, 30, 6, -20, 0, -T);
+    mark(c, q[4], 3, S * .72, -T + 28, W * .9, -20, W * .8, 4);
+    mark(c, q[1], 2.4, -W, -14, 2, -9, W + 6, -15);
+    rect(c, S * .02, -T + 32, S * .6, 12, q[1]);
+    rect(c, S * .02, -T + 32, S * .6, 3, q[4]);
+    c.restore();
+    for (const [a, z] of [ [ -S * .5, -S * .42 ], [ S * .78, S * .5 ] ]) {
+      mark(c, q[0], 7, a, -T + 24, z, -T - 9);
+      mark(c, q[4], 3.6, a, -T + 23, z, -T - 9);
+      dot(c, a, -T + 25, 3.4, q[0]);
+      dot(c, a, -T + 25, 2, "#ffdb49");
+    }
   } else if (L.apron) {
     for (let x = -S; x < S * 1.6; x += 9) mark(c, t[x < -4 ? 1 : 3], 3.6, x, -T - 8, x + 3, -20, x, 10);
     mark(c, r[0], 2.6, -S * .2, -T + 25, S * .5, -T + 33, S * 1.05, -T + 22);
@@ -748,6 +1030,30 @@ function torso(c, L, B, T, hip, lift) {
     shape(c, hard(c, W + 8, -26, -W, 6, a), a[0], -W * 1.2, -13, 4, -19, W + belly + 4, -21, W + belly * 2 + 5, 0, W + 8, 20, 0, 20, -W * 1.3, 14, -W * 1.2, 0, -W * 1.2, -13);
     mark(c, a[1], 2, 2, -12, 6, 0, 2, 9);
     mark(c, a[1], 2, 12, -14, 15, -4, 12, 9);
+  } else if (L.shorts) {
+    if (L.trim !== L.top) {
+      mark(c, t[1], 9, -S * 1.2, -T + 25, S * .1, -T + 29);
+      mark(c, t[3], 9, -S * .3, -T + 28, S * .5, -T + 30, S * 1.3, -T + 26);
+    }
+    mark(c, t[1], 6, -6, -T - 9, 4, -T + 5, 13, -T - 8);
+    mark(c, t[3], 3.4, -5, -T - 9, 4, -T + 4, 12, -T - 8);
+    mark(c, r[1], 2.2, S * .5, -20, -2, -14, -W, -22);
+    mark(c, r[4], 1.5, S * .5, -24, 0, -19, -W * .7, -26);
+    mark(c, r[0], 2, -W * 1.3, hem - 2, 0, hem, W * 1.3, hem - 3);
+  } else if ((L.tee || L.knit) && !L.stripes) {
+    if (L.band) {
+      const q = ramp(L.band);
+      mark(c, q[1], 9, -S * 1.2, -T + 25, S * .1, -T + 29);
+      mark(c, q[3], 9, -S * .3, -T + 28, S * .5, -T + 30, S * 1.3, -T + 26);
+    }
+    mark(c, r[1], 2.2, S * .5, -20, -2, -14, -W, -22);
+    mark(c, r[1], 2, -S * .7, -T + 14, -S * .5, -T * .5, -S * .8, -26);
+    mark(c, r[4], 1.6, S * .5, -25, 0, -20, -W * .7, -26);
+    if (L.knit) {
+      mark(c, r[1], 7, -W * 1.3, hem - 4, 0, hem - 1, W * 1.6 + belly, hem - 6);
+      for (let x = -W * 1.2; x < W * 1.4 + belly; x += 4.6) mark(c, r[3], 1.6, x, hem - 7, x, hem);
+    }
+    mark(c, r[0], 2, -W * 1.3, hem - 1, 0, hem + 1, W * 1.6 + belly, hem - 3);
   } else if (L.puffer) {
     const step = L.puffer > 1 ? 13 : 10;
     for (let y = -T - 2; y < hem + 6; y += step) {
@@ -765,7 +1071,17 @@ function torso(c, L, B, T, hip, lift) {
       mark(c, t[3], 2, -S, -T + 16, 0, -T + 24, S, -T + 16);
       mark(c, r[0], 2.2, S * .2, -20, -S * .1, -8);
     } else c.fillStyle = hard(c, S, 0, -S, 0, t, [ .2, .56, .76, .9 ]);
-    if (!L.hood) c.fillRect(-S * 1.3, -T + 19, S * 3, 8);
+    if (L.hoops) {
+      const q = ramp(L.hoops);
+      for (let y = -T + 3; y < hem; y += 12) {
+        mark(c, q[3], 5, -S * 1.4, y, S * 1.5, y + 1);
+        mark(c, q[1], 5, -S * 1.4, y, -S * .45, y + .4);
+      }
+    } else if (L.stripes) {
+      for (let x = -S * 1.2; x < S * 1.4 + belly; x += 8) mark(c, t[x < -4 ? 1 : 3], 2.4, x, -T - 8, x + 2, -20, x + 1, 12);
+      shape(c, r[4], r[0], -2, -T - 11, 0, -T + 4, 8, -T + 12, 10, -T, 12, -T - 9, 5, -T - 4, -2, -T - 11);
+      for (const y of [ -T + 20, -T + 34, -14 ]) dot(c, S * .5 + belly * .4, y, 1.8, r[0]);
+    } else if (!L.hood) c.fillRect(-S * 1.3, -T + 19, S * 3, 8);
     mark(c, r[0], 2, S * .52, -T - 8, S * .6, -30, S * .42, 8);
     mark(c, "#c3ccd3", 1.2, S * .56, -T - 4, S * .64, -30, S * .46, 8);
     mark(c, r[1], 2.2, S * .4, -18, -4, -15, -W, -22);
@@ -774,20 +1090,140 @@ function torso(c, L, B, T, hip, lift) {
     mark(c, r[0], 2.4, -W * 1.2, 2, 0, 5, W * 1.2, 1);
   }
   c.restore();
-  if (L.sherpa) {
-    const w = ramp(L.sherpa[1]);
-    shape(c, w[3], w[0], -11, -T - 15, -3, -T - 18, 1, -T - 11, 0, -T - 2, 4, -T + 11, -4, -T + 15, -12, -T + 7, -20, -T + 3, -18, -T - 8, -16, -T - 14, -11, -T - 15);
-    shape(c, w[3], w[0], 9, -T - 12, 15, -T - 13, 19, -T - 6, 20, -T + 3, 15, -T + 11, 11, -T + 5, 9, -T - 12);
-    for (const [x, y] of [ [ -11, -9 ], [ -6, -3 ], [ -12, 0 ], [ -5, 5 ], [ -2, 10 ], [ 14, -6 ], [ 15, 2 ] ]) mark(c, w[2], 1.6, x - 1.6, -T + y, x, -T + y + 1.8, x + 1.8, -T + y);
-    mark(c, w[1], 1.8, -17, -T + 1, -10, -T + 8, -4, -T + 13);
-  }
   if (L.puffer) {
     shape(c, r[3], r[0], -9, -T - 16, 2, -T - 12, 12, -T - 15, 15, -T - 9, 13, -T - 3, 2, -T + 2, -11, -T - 4, -13, -T - 10, -9, -T - 16);
     mark(c, r[0], 1.8, -11, -T - 9, 2, -T - 5, 14, -T - 9);
   }
+  if (L.bands) {
+    c.save();
+    outline();
+    c.clip();
+    for (const y of [ -T + 24, -15 ]) {
+      mark(c, r[0], 9.4, -S * 1.5, y - 1, 0, y + 3, S * 1.6 + belly, y - 2);
+      mark(c, "#dbdbf0", 6.4, -S * 1.5, y - 1, 0, y + 3, S * 1.6 + belly, y - 2);
+    }
+    c.restore();
+  }
+  if (L.vis) {
+    const v = ramp("#d8e020"), P = () => {
+      c.beginPath();
+      c.moveTo(-S * .72, -T - 4);
+      c.lineTo(S * .5, -T - 2);
+      c.lineTo(S * 1.02, -T + 16);
+      c.lineTo(W + belly + 2, -20);
+      c.lineTo(W + 3, 4);
+      c.lineTo(-W * 1.15, 4);
+      c.lineTo(-W * 1.1, -14);
+      c.lineTo(-S * 1.02, -T + 12);
+      c.closePath();
+    };
+    P();
+    c.lineWidth = 3;
+    c.strokeStyle = r[0];
+    c.stroke();
+    c.fillStyle = v[3];
+    c.fill();
+    c.save();
+    P();
+    c.clip();
+    c.fillStyle = v[2];
+    c.fillRect(-S * 1.4, -T - 6, S * .8, T + 20);
+    for (const y of [ -T + 20, -16 ]) {
+      c.fillStyle = r[0];
+      c.fillRect(-S * 1.4, y - 1, S * 3.4, 9);
+      c.fillStyle = "#dbdbf0";
+      c.fillRect(-S * 1.4, y, S * 3.4, 7);
+    }
+    mark(c, r[0], 2, S * .4, -T, S * .52, 4);
+    c.restore();
+  }
+  if (L.gown) {
+    shape(c, r[2], r[0], -W * 1.15, -14, W * 1.1 + belly, -14, W * 1.15 + belly, 14, W * 1.1 + belly, 42, 0, 45, -W * 1.5, 42, -W * 1.4, 12, -W * 1.15, -14);
+    mark(c, r[1], 7, -W * 1.2, 0, -W * 1.2, 38);
+    mark(c, r[3], 6, W * .7, -4, W * .8, 38);
+    mark(c, r[0], 2, 8, -6, 7, 42);
+    mark(c, r[0], 2, -10, 6, 0, 7);
+    mark(c, r[0], 11, -W * 1.2, -13, 2, -10, W * 1.2 + belly, -14);
+    mark(c, r[4], 6, -W * 1.2, -13, 2, -10, W * 1.2 + belly, -14);
+    mark(c, r[0], 8, 8, -10, 10, 14);
+    mark(c, r[4], 4, 8, -10, 10, 13);
+    mark(c, r[0], 9, -2, -T - 10, 8, -T * .45, 10, -16);
+    mark(c, r[4], 5, -2, -T - 10, 8, -T * .45, 10, -17);
+  }
   if (L.hood === "down") {
     shape(c, r[2], r[0], -16, -T - 14, -4, -T - 18, 6, -T - 10, 4, -T - 4, -6, -T + 2, -20, -T + 2, -16, -T - 14);
     mark(c, r[4], 1.8, -13, -T - 11, -5, -T - 14, 2, -T - 9);
+  }
+}
+
+function neckline(c, L, T) {
+  const r = ramp(L.top), t = ramp(L.trim);
+  if (L.coat || L.gown || L.tie) {
+    shape(c, t[3], t[0], -5, -T - 9, 3, -T - 4, 11, -T - 9, 12, -T + 1, 6, -T + 11, -1, -T + 3, -5, -T - 9);
+    mark(c, t[1], 2, 3, -T - 3, 6, -T + 8);
+    if (L.tie && L.tie !== 1) shape(c, ramp(L.tie)[3], ramp(L.tie)[0], 5, -T - 3, 10, -T - 3, 9, -T + 4, 12, -T + 18, 8, -T + 24, 5, -T + 17, 7, -T + 4, 5, -T - 3);
+  } else if (L.tee || L.shorts || L.apron || L.bib || L.knit) {
+    const q = L.ring ? ramp(L.ring) : r;
+    shape(c, r[3], null, -9, -T - 9, 2, -T - 1, 13, -T - 9, 14, -T + 4, 4, -T + 13, -9, -T + 4, -9, -T - 9);
+    mark(c, r[0], L.knit ? 9 : 7.4, -8, -T - 9, 3, -T - 1, 13, -T - 9);
+    mark(c, L.ring ? q[3] : r[4], L.knit ? 5.6 : 4, -8, -T - 9, 3, -T - 1, 13, -T - 9);
+    if (L.knit) mark(c, q[1], 1.4, -5, -T - 6, 3, -T, 10, -T - 6);
+  } else {
+    shape(c, r[3], r[0], -9, -T - 14, 2, -T - 10, 13, -T - 14, 15, -T - 6, 13, -T + 2, 4, -T + 9, -9, -T + 3, -12, -T - 6, -9, -T - 14);
+    mark(c, r[1], 2, -10, -T - 6, 2, -T - 1, 13, -T - 6);
+    mark(c, r[4], 1.8, -7, -T - 11, 2, -T - 7, 9, -T - 10);
+    mark(c, r[0], 3, 8, -T - 9, 9, -T + 6);
+    mark(c, "#c3ccd3", 1.4, 8, -T - 9, 9, -T + 6);
+  }
+  if (L.scarf) {
+    const [a, b] = L.scarf.map(ramp), tail = (x, y, w, h, l) => {
+      c.save();
+      c.translate(x, y);
+      c.rotate(l);
+      rect(c, -w / 2 - 2, -2, w + 4, h + 4, a[0]);
+      for (let i = 0, u = 0; u < h; i++, u += 7) rect(c, -w / 2, u, w, Math.min(7, h - u), (i % 2 ? b : a)[3]);
+      rect(c, -w / 2, 0, 2.4, h, "rgba(10,4,24,.3)");
+      for (let u = -w / 2; u < w / 2; u += 4) rect(c, u, h, 2, 5, a[3]);
+      c.restore();
+    };
+    tail(1, -T + 2, 11, 42, .1);
+    tail(9, -T + 2, 11, 34, -.16);
+    mark(c, a[0], 15, -10, -T - 8, 2, -T, 14, -T - 8);
+    mark(c, a[3], 10.6, -10, -T - 8, 2, -T, 14, -T - 8);
+    for (const [x, y] of [ [ -6, -5 ], [ 3, 0 ], [ 11, -5 ] ]) mark(c, b[3], 4.4, x - 1, -T + y - 5, x + 1, -T + y + 4);
+  }
+}
+
+function collar(c, L, T, part) {
+  const w = ramp(L.sherpa[1]), shade = "#dbb692", bumps = (fill, pts, inside) => {
+    const run = (col, k) => {
+      c.fillStyle = col;
+      c.beginPath();
+      for (const [x, y, r] of pts) {
+        c.moveTo(x + r + k, y - T);
+        c.arc(x, y - T, r + k, 0, TAU);
+      }
+      inside.forEach(([x, y], i) => i ? c.lineTo(x, y - T) : c.moveTo(x, y - T));
+      c.closePath();
+      c.fill();
+      if (k) {
+        c.strokeStyle = col;
+        c.lineWidth = k * 2;
+        c.stroke();
+      }
+    };
+    run(w[0], 1.3);
+    run(fill, 0);
+  }, knit = l => {
+    for (const [x, y] of l) mark(c, shade, 1.7, x - 2, y - T, x, y - T + 2, x + 2, y - T);
+  };
+  if (part === "back") shape(c, shade, w[0], -13, -T - 13, -2, -T - 17, 9, -T - 12, 14, -T - 4, 12, -T + 6, 0, -T + 8, -12, -T + 6, -17, -T - 4, -13, -T - 13); else if (part === "far") {
+    bumps(w[3], [ [ 14, -5, 3.6 ], [ 18.6, -3, 4 ], [ 20, 3.4, 4 ], [ 19, 9.6, 3.8 ], [ 17.4, 15.4, 3.4 ] ], [ [ 12, -5 ], [ 18, -5 ], [ 21, 4 ], [ 18, 17 ], [ 15, 15 ], [ 13, 6 ] ]);
+    knit([ [ 17, 0 ], [ 18, 7 ], [ 17, 13 ] ]);
+  } else {
+    bumps(w[3], [ [ -14, -9, 4.6 ], [ -17.4, -3, 4.6 ], [ -18, 3.6, 4.6 ], [ -15, 9.6, 4.6 ], [ -9.6, 14, 4.4 ], [ -4, 18, 4.2 ], [ 0, 20.4, 3.4 ], [ -9, -9, 3.8 ] ], [ [ -14, -12 ], [ -8, -12 ], [ -5, -3 ], [ -2, 6 ], [ 3, 14 ], [ 2, 21 ], [ -8, 16 ], [ -17, 8 ], [ -19, -4 ] ]);
+    mark(c, shade, 2.6, -20, -T + 6, -14, -T + 13.6, -2, -T + 22);
+    knit([ [ -14, -6 ], [ -10, 0 ], [ -15.4, 3 ], [ -6, 7 ], [ -10.4, 9 ], [ -2, 14 ] ]);
   }
 }
 
@@ -806,7 +1242,33 @@ function swoosh(c, cx0, cy0, r0, a0, a1, w) {
   c.fill();
 }
 
+function shopper(c, [cloth, check], x, hx, hy, tip = 0) {
+  c.save();
+  c.translate(x, 0);
+  c.rotate(tip);
+  const ux = hx - x, a = Math.cos(-tip), b = Math.sin(-tip), px = ux * a - hy * b, py = ux * b + hy * a;
+  for (const [k, w] of [ [ "#1a1226", 9 ], [ "#b6b6db", 4 ] ]) {
+    mark(c, k, w, px, py, px * .3, -96);
+    mark(c, k, w, px * .3, -96, 0, -88);
+  }
+  mark(c, "#1a1226", 11, px - 5, py, px + 5, py);
+  rect(c, -31, -92, 62, 80, "#1a1226");
+  rect(c, -27, -88, 54, 72, cloth);
+  rect(c, -27, -88, 9, 72, shade(cloth, -.35));
+  for (const v of [ -10, 10 ]) rect(c, v - 3, -74, 6, 58, check);
+  for (const v of [ -58, -36 ]) rect(c, -27, v - 3, 54, 6, check);
+  rect(c, -31, -97, 62, 23, "#1a1226");
+  rect(c, -28, -94, 56, 16, shade(cloth, .18));
+  rect(c, -5, -84, 10, 11, "#ffc145");
+  for (const v of [ -17, 17 ]) {
+    dot(c, v, -9, 10, "#1a1226");
+    dot(c, v, -9, 4, "#b6b6db");
+  }
+  c.restore();
+}
+
 function drawFighter(c, f, time) {
+  if (f.def.look.goat) return drawGoat(c, f);
   const L = f.def.look, P = f.pose || POSE.idle, B = f.def.build, k = f.def.size * 1.1, m = f.mv, reach = f.def.reach || 1, atk = f.st === "atk", live = atk && f.mt > m.s && f.mt <= m.s + m.a;
   c.save();
   c.translate(f.x, FLOOR + f.y);
@@ -850,6 +1312,13 @@ function drawFighter(c, f, time) {
     const t = tube(c, [ hx + off, hy, j[0], j[1], j[0] + (j[2] - j[0]) * end, j[1] + (j[3] - j[1]) * end ], L.flare ? [ hipW, 12.6 * kl, 11.6 * kl, 9.8 * kl, 9.2 * kl, 10.8 * kl, 14.4 * kl ] : L.track ? [ hipW, 13.4 * kl, 12.6 * kl, 11.4 * kl, 11 * kl, 10.2 * kl, 8 * kl ] : [ hipW, 13 * kl, 12 * kl, 10.8 * kl, 10.4 * kl, 9.8 * kl, 8.8 * kl ], r, 1, true, {
       hem: (rot + (Math.abs(shin - rot) < .5 ? rot : shin)) / 2
     });
+    if (L.shorts) {
+      const sk = far ? softRamp(skin) : skin, so = far ? farRamp(ramp(L.shorts)) : ramp(L.shorts), at = t => [ j[0] + (j[2] - j[0]) * t, j[1] + (j[3] - j[1]) * t ], up = t => [ hx + off + (j[0] - hx - off) * t, hy + (j[1] - hy) * t ];
+      tube(c, [ hx + off, hy, j[0], j[1], ...at(.98) ], [ hipW, 12.6, 11.4, 9.4, 9.6, 8.8, 7 ].map((v, i) => i ? v * kl : v), sk, .1);
+      tube(c, [ ...at(.24), ...at(.6), ...at(1) ], [ 10.4, 11, 9.6, 8.6 ].map(v => v * kl), so, .3, true);
+      tube(c, [ hx + off, hy, ...up(.4), ...up(.78) ], [ hipW, 13.6 * kl, 14.6 * kl, 15.6 * kl ], r, .5, true);
+      return;
+    }
     if (L.track) mark2(c, r[far ? 3 : 4], 1.8, t.at.slice(3).map(m => t.P(m, .12)));
   };
   if (atk && m.arm) m.prop = m.arm;
@@ -867,7 +1336,7 @@ function drawFighter(c, f, time) {
       const d = ramp(L.sherpa[0]);
       tube(c, p, [ 11.4, 11.6, 10.8, 9.6, 9.2, 8.6, 7.8 ].map(v => v * ka), far ? farRamp(d) : d, 1, true);
       cuff(ramp(L.sherpa[1]), 5.6 * ka);
-    } else if (L.apron || L.kit) {
+    } else if (L.apron || L.kit || L.bib || L.tee) {
       tube(c, p, [ 9.8, 10.4, 9.8, 7.8, 8.2, 7, 5.4 ].map(v => v * ka), sk, .12);
       const ex = ax + (j[0] - ax) * .62, ey = ay + (j[1] - ay) * .62;
       tube(c, [ ax, ay, (ax + ex) / 2, (ay + ey) / 2, ex, ey ], [ 10.8, 11.6, 11.4, 11.2 ].map(v => v * ka), tp, .3, true);
@@ -879,12 +1348,17 @@ function drawFighter(c, f, time) {
         if (t.bend > .5 ? i !== 5 && i !== 21 : false) continue;
         mark(c, tp[0], 2, x0, y0, m.x + m.dx * 3.4, m.y + m.dy * 3.4, x1, y1);
       }
+      if (L.hoops) for (const i of [ 5, 10, 15, 20 ]) {
+        const m = t.at[i], [x0, y0] = t.P(m, -.9), [x1, y1] = t.P(m, .9);
+        mark(c, (far ? farRamp(ramp(L.hoops)) : ramp(L.hoops))[3], 4.4, x0, y0, x1, y1);
+      }
       if (L.tie) {
         const nx = -Math.sin(ang), ny = Math.cos(ang), w = 5.4 * ka;
         mark(c, (far ? farRamp(ramp(L.trim)) : ramp(L.trim))[3], 2.6, j[2] + nx * w, j[3] + ny * w, j[2] - nx * w, j[3] - ny * w);
       }
     }
     hands[name] = [ j[2], j[3] ];
+    hands[name + "x"] = [ j[2] + Math.cos(ang) * 7, j[3] + Math.sin(ang) * 7 ];
   };
   if (atk && m.prop === "scooter" && f.mt > 4) {
     c.save();
@@ -896,24 +1370,79 @@ function drawFighter(c, f, time) {
   if (live && m.pose === "boot") swoosh(c, hx - 4, hy + 2, 104 * reach, -.1, .8, 13);
   if (live && m.pose === "ckick") swoosh(c, hx, hy + 6, 104 * reach, .1, .62, 12);
   if (live && m.pose === "akick") swoosh(c, hx, hy, 96 * reach, .1, 1.3, 14);
+  const cart = L.trolley && !P[12] && f.y >= 0, push = atk && m.pose === "ram";
+  if (cart && !push) {
+    const w = f.st === "free" && Math.abs(P[3] - P[5]) > 50 ? .1 : 0;
+    shopper(c, L.trolley, -74, sx + S * .56 - 40, sy + 58, .16 + w);
+  }
   drawArm(P[9], P[10], S * .56, true, "b");
   drawLeg(P[5], P[6], -off0, true);
+  if (f.st === "ride") PROPS[f.def.moto ? "scram" : "ebike"](c, f.def.moto || f.def.bike, f.turn || 0);
   seat();
   const px4 = P[3] > 60 ? P[3] * reach : P[3], knee = joint(hx + off0, hy, px4, P[4] - 9, leg, -1), rise = Math.max(0, Math.min(1, 1 - Math.atan2(knee[1] - hy, Math.max(1, knee[0] - hx - off0)) / 1.1));
   drawLeg(px4, P[4], off0, false);
   c.save();
+  if (L.bib || L.wine || L.sits) {
+    c.beginPath();
+    c.rect(-400, -600, 800, 603);
+    c.clip();
+  }
   c.translate(hx, hy);
   c.rotate(lean);
-  torso(c, L, B, T, hipHalf, rise * (L.coat === "long" ? 34 : 19));
+  if (L.pack) {
+    const p = ramp(L.pack);
+    shape(c, p[3], p[0], -8, -T - 8, -16, -T - 26, -34, -T - 22, -52, -T - 16, -50, -T * .5, -48, -6, -30, -5, -12, -5, -8, -T - 8);
+    mark(c, p[1], 3, -46, -T * .55, -20, -T * .55);
+    mark(c, p[4], 3, -40, -T - 14, -22, -T - 17);
+    if (!L.post) {
+      mark(c, p[0], 9, -46, -T - 26, -18, -T - 28);
+      mark(c, L.trim, 5, -46, -T - 26, -18, -T - 28);
+    }
+  }
+  torso(c, L, B, T, hipHalf, rise * (L.coat === "long" ? 34 : L.bib ? 28 : 19));
+  if (L.sash) {
+    mark(c, "#1a1226", 14, -13, -T + 3, 0, -T * .5, 13, -13);
+    mark(c, L.sash, 10, -13, -T + 3, 0, -T * .5, 13, -13);
+  }
+  if (L.sherpa) collar(c, L, T, "back");
   c.restore();
   const nx = sx + Math.sin(lean) * 16 + 4, ny = sy - 17;
   seg(c, sx + 2, sy + 1, nx - 1, ny, [ 8 * ka, 7.4 * ka, 7 * ka ], softRamp(skin), 1);
   seg(c, sx + 2, sy + 1, nx - 1, ny, [ 8 * ka, 7.4 * ka, 7 * ka ], softRamp(skin));
+  if (L.neat && !L.duffle && !L.toga) {
+    c.save();
+    c.translate(hx, hy);
+    c.rotate(lean);
+    neckline(c, L, T);
+    c.restore();
+  }
+  if (L.wine) {
+    c.save();
+    c.translate(nx - 3, ny + 13);
+    c.rotate(-.3);
+    shape(c, "#49496d", null, -9, 0, 0, 2, 11, 0, 12, 10, 5, 20, 0, 12, -9, 0);
+    rect(c, -11, -4.5, 23, 10, "#1a1226");
+    rect(c, -9, -3, 19, 6.5, "#ffffff");
+    rect(c, 4, -3, 6, 6.5, "#dbdbf0");
+    c.restore();
+  }
+  const wrap = part => {
+    c.save();
+    c.translate(hx, hy);
+    c.rotate(lean);
+    collar(c, L, T, part);
+    c.restore();
+  }, armF = () => drawArm(P[7] > 50 ? P[7] * reach : P[7], P[8], -S * .56, false, "f");
+  if (L.sherpa) {
+    wrap("far");
+    armF();
+    wrap("near");
+  }
   const mood = f.mood ? f.mood : f.st === "ko" ? "out" : f.st === "hit" || f.st === "down" ? "hurt" : f.st === "taunt" || f.st === "win" ? "smug" : atk || f.st === "rush" ? "fierce" : "calm";
   c.save();
   c.translate(nx + Math.sin(lean) * 8, ny - 9);
   c.rotate(lean * .4 + P[11]);
-  c.scale(1.4, 1.4);
+  c.scale(1.4 * (L.head || 1), 1.4 * (L.head || 1));
   face(c, L, mood, time + f.x, Math.sin(time * 5) * 1.2 - f.vx * f.face * .35);
   c.restore();
   if (atk && m.prop === "chord") {
@@ -930,7 +1459,16 @@ function drawFighter(c, f, time) {
     }
     c.restore();
   }
-  drawArm(P[7] > 50 ? P[7] * reach : P[7], P[8], -S * .56, false, "f");
+  if (cart && push) shopper(c, L.trolley, 92, sx + P[7] - 2, sy + P[8] + 6, f.mt > m.s ? .1 : -.06);
+  if (L.sherpa) {
+    c.save();
+    c.beginPath();
+    c.rect(-400, -400, 800, 800);
+    c.arc(sx - S * .56 + 3, sy + 2, 23, 0, TAU, true);
+    c.clip("evenodd");
+  }
+  armF();
+  if (L.sherpa) c.restore();
   if (live && m.pose === "jab") {
     c.fillStyle = "#fff";
     const [x, y] = hands.f;
@@ -944,15 +1482,32 @@ function drawFighter(c, f, time) {
     const q = f.mt - m.s;
     c.save();
     c.translate(...hands.f);
-    c.rotate(q <= 0 ? -1.1 : Math.min(1.9, -1 + q * .62));
+    c.rotate(q <= 0 ? -1.1 : Math.min(m.lift ?? 1.9, -1 + q * .62));
     PROPS[m.arm === "brolly" ? "brolly2" : m.arm](c);
     c.restore();
     if (live && q > 1) swoosh(c, hands.f[0] - 20, hands.f[1] - 10, 128, -.7, .7, 17);
+  } else if (f.arm === "pint" || f.arm === "mug") {
+    const [x, y] = hands.f, k = ramp(L.skin);
+    c.save();
+    c.translate(x + 7, y - 9);
+    PROPS[f.arm](c);
+    for (let i = 0; i < 3; i++) {
+      rect(c, -9, -4 + i * 5, 12, 5.4, k[0]);
+      rect(c, -8, -3 + i * 5, 10, 3.6, k[3]);
+    }
+    c.restore();
   } else if (f.arm && !atk && f.st !== "down" && f.st !== "ko") {
     c.save();
-    c.translate(...hands.f);
-    if (f.arm !== "slice") c.rotate(-.5);
+    c.translate(...f.arm === "slice" || f.arm === "snack" ? hands.fx : hands.f);
+    if (f.arm !== "slice" && f.arm !== "snack") c.rotate(-.5);
     PROPS[f.arm === "brolly" ? "brolly2" : f.arm](c, f);
+    c.restore();
+  }
+  if (L.wine && f.y >= 0 && f.st !== "down") {
+    c.save();
+    c.translate(hands.b[0], hands.b[1]);
+    c.rotate(atk && m.pose === "sip" && f.mt > m.s ? -1.1 : .12);
+    PROPS.goblet(c);
     c.restore();
   }
   if (atk && m.prop === "mic") {
@@ -971,10 +1526,13 @@ function drawFighter(c, f, time) {
     PROPS.brolly(c);
     c.restore();
   }
-  if (atk && (m.kind === "shot" || m.kind === "lob" || m.kind === "barrage") && m.prop !== "chord" && f.mt <= m.s) {
+  if (atk && (m.kind === "shot" || m.kind === "lob" || m.kind === "menu" || m.kind === "barrage") && m.prop !== "chord" && f.mt <= m.s) {
     c.save();
     c.translate(hands.b[0], hands.b[1] - 14);
-    c.scale(.8, .8);
+    if (m.prop === "kebab") {
+      c.translate(16, 4);
+      c.rotate(1.2);
+    }
     PROPS[m.prop](c);
     c.restore();
   }
